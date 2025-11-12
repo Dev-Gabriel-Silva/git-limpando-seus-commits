@@ -8,6 +8,8 @@ Não escrever mensagens de GIT porcas. Mensagens do tipo: ("fixing", "hotfix", "
 
 # Consertar as coisas no momento em que nota o erro!
 
+## Comandos GIT úteis
+
 ## Consertando mensagens de commit: 
 
 Git commit --amend
