@@ -1,18 +1,101 @@
-# GIT
+# 📘 GIT — Conceitos e Boas Práticas
 
-A principal função de um repo git é gravar um registro preciso da história. Em qualquer momento você pode voltar tempo e ver como seu código era exatamente à uma hora atrás, um dia atrás ou um ano atrás. E ele consegue fazer isso garantindo que os dados contidos naquele commit estão integros ou seja, nunca vamos voltar para um commit com dados corrompidos sem o GIT emitir um aviso. E para guardar tanta história ao mesmo tempo ele faz o possível para economizar espaço.
+## 🧠 O que é e por que usar
 
-# Zelando pelo seu repositório
+A principal função de um repositório Git é **registrar com precisão a história do código**.  
+Em qualquer momento, você pode voltar no tempo e ver **como o projeto estava exatamente há uma hora, um dia ou até um ano atrás**.
 
-Não escrever mensagens de GIT porcas. Mensagens do tipo: "fixing", "hotfix", "Atualizando" etc. Para ser mais exato podemos fazer esse tipo de mensagem tosca na nossa própria branch e antes de fazer o merge na master evitar passar vergonha escrevendo os commits de forma decente. 
-OBS: Sempre corrigir os erros no momento em que se nota o erro.
+O Git garante a **integridade dos dados**, ou seja:  
+você **nunca voltará para um commit corrompido** sem que o Git emita um aviso.  
 
-# Comandos GIT para correção e limpeza de commits:
+Além disso, ele foi projetado para **armazenar grandes quantidades de histórico de forma eficiente**, economizando espaço sempre que possível.
 
-## Consertar uma mensagem e arquivos de um commit: 
+---
 
-GIT commit --amend
+## 🧹 Zelando pelo seu repositório
 
-## Remover commits:
+Evite escrever **mensagens de commit genéricas ou descuidadas**, como:
+> “fixing”, “hotfix”, “atualizando”, “mudança rápida”, etc.
 
-Git reset redefine o HEAD atual para o estado especificado. Podemos resetar o HEAD em dois modos principais, soft e hard. Usamos hard quando bangunçamos o código e queremos nos desfazer das modificações -> Soft usamos quando alteramos algo que gostariamos de manter mas queremos resetar os commits.
+Essas mensagens não ajudam ninguém (nem você mesmo no futuro) a entender **por que** aquela mudança foi feita.
+
+💡 **Dica prática:**  
+Em sua branch pessoal, tudo bem cometer erros ou escrever mensagens simples.  
+Mas **antes de fazer o merge** (ex: para a `main` ou `master`), revise seus commits e escreva **mensagens claras, objetivas e explicativas**.
+
+> 🗒️ **Regra de ouro:**  
+> Sempre que perceber um erro, **corrija na hora**.  
+> Isso evita que ele se espalhe e simplifica a história do repositório.
+
+---
+
+## 🧩 Comandos úteis para corrigir e limpar commits
+
+### 🔧 Corrigir a mensagem ou os arquivos do último commit
+
+```bash
+git commit --amend
+```
+
+Esse comando permite:
+
+- **Editar a mensagem** do último commit.  
+- **Adicionar ou remover arquivos** daquele commit.  
+
+> ⚠️ **Atenção:** use com cuidado — só altere commits **que ainda não foram enviados** (`push`) para o repositório remoto, para evitar conflitos.
+
+---
+
+## 🗑️ Remover ou redefinir commits
+
+```bash
+git reset
+```
+
+O comando `git reset` redefine o `HEAD` atual para um estado anterior.  
+É uma ferramenta poderosa para “voltar no tempo” — mas deve ser usada com atenção.
+
+Existem dois modos principais de resetar:
+
+### 🔹 Modo *soft*
+
+```bash
+git reset --soft <commit>
+```
+
+- Mantém suas alterações no *staging area* (index).  
+- Útil quando você quer **refazer commits**, mas **não perder o trabalho feito**.  
+
+**Exemplo:**
+```bash
+git reset --soft HEAD~1
+```
+> Isso desfaz o último commit, mas mantém seus arquivos prontos para um novo commit.
+
+### 🔹 Modo *hard*
+
+```bash
+git reset --hard <commit>
+```
+
+- **Descarta todas as modificações** no código e redefine o estado do repositório para o commit indicado.  
+- Use quando quiser **reverter completamente** para um ponto anterior.
+
+**Exemplo:**
+```bash
+git reset --hard HEAD~1
+```
+> Isso apaga o último commit **e** todas as alterações associadas a ele.
+
+> ⚠️ **Cuidado:** o modo `--hard` apaga as mudanças **permanentemente**.  
+> Certifique-se de que não há nada importante antes de usá-lo.
+
+---
+
+## ✅ Resumo rápido
+
+| Ação | Comando | O que faz |
+|------|----------|-----------|
+| Corrigir último commit | `git commit --amend` | Edita a mensagem ou os arquivos do último commit |
+| Resetar commits mantendo código | `git reset --soft <commit>` | Remove commits, mas mantém alterações locais |
+| Resetar commits descartando tudo | `git reset --hard <commit>` | Remove commits e apaga todas as modificações |
